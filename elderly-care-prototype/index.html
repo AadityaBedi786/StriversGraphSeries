@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care Coordination — clickable prototype (PRD v3.0)</title>
+<meta name="description" content="Clickable prototype of the Digital Elderly Care Coordination Layer. Screens S-01 to S-11, hard-coded data, scripted time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+<div class="proto">
+
+  <!-- ============ prototype chrome: screen index ============ -->
+  <aside class="rail" id="rail">
+    <div class="rail__head">
+      <div class="rail__title">Care Coordination</div>
+      <div class="rail__sub">Clickable prototype · PRD v3.0</div>
+    </div>
+
+    <nav class="rail__nav" id="screenNav"><!-- built by app.js --></nav>
+
+    <div class="rail__block" id="stateBlock">
+      <div class="rail__label">S-01 hero state</div>
+      <div class="seg" id="heroSeg">
+        <button data-state="alert">Exception</button>
+        <button data-state="all_well">All well</button>
+        <button data-state="stale">Stale</button>
+        <button data-state="empty">Empty</button>
+      </div>
+      <p class="rail__note" id="heroNote"></p>
+    </div>
+
+    <div class="rail__block">
+      <div class="rail__label">Scripted time</div>
+      <div class="clock" id="clock">08:55</div>
+      <p class="rail__note">31 March 2026 · Asia/Kolkata. Every timestamp in this prototype is fixed by PRD §10.</p>
+      <button class="rail__reset" id="resetBtn">Reset the prototype</button>
+    </div>
+
+    <div class="rail__foot">
+      Screens only, hard-coded data, scripted time.<br>Not a production system.
+    </div>
+  </aside>
+
+  <!-- ============ stage ============ -->
+  <main class="stage">
+    <header class="stage__head">
+      <div>
+        <div class="stage__id" id="screenId">S-01 · FAMILY HOME · CORE</div>
+        <h1 class="stage__q" id="screenQ">“Does my parent need me?”</h1>
+      </div>
+      <div class="stage__tools">
+        <span class="tier" id="tierChip">Core · clickable</span>
+        <button class="ghostbtn" id="legendBtn">Provenance key</button>
+      </div>
+    </header>
+
+    <div class="stage__body" id="stageBody"><!-- device frame injected here --></div>
+
+    <footer class="stage__foot" id="guardrail"></footer>
+  </main>
+</div>
+
+<!-- provenance legend -->
+<div class="sheet" id="legendSheet" hidden>
+  <div class="sheet__panel" role="dialog" aria-label="Provenance key">
+    <button class="sheet__x" data-close>×</button>
+    <h2>The truth model</h2>
+    <p class="sheet__lede">Every event carries one of six provenance states. The interface never collapses them into a single “verified”. <em>PRD §5.</em></p>
+    <div id="legendRows"></div>
+    <p class="sheet__rule">“Visited” and “verified visit” are different statements, and so are “dose given” and “dose reported given”. A caregiver’s tap is a user report, always. Verification applies to presence, never to care quality.</p>
+  </div>
+</div>
+
+<!-- generic modal (dispute, reasons, non-functional actions) -->
+<div class="sheet" id="modal" hidden>
+  <div class="sheet__panel" id="modalPanel" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
